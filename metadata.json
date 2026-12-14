@@ -1,0 +1,6 @@
+{
+  "name": "Lauretta & Jeremiah | 9 January 2027",
+  "description": "Join us as we celebrate our wedding on 9 January 2027",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

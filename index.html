@@ -4,12 +4,12 @@
   <noscript><style>#gate{display:none}</style></noscript>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lauretta &amp; Jeremiah | 9 January 2027</title>
+  <title>Lauretta &amp; Nanlyan | 9 January 2027</title>
   <meta name="theme-color" content="#4A1518" />
   <meta name="description" content="Join us as we celebrate our wedding on 9 January 2027" />
 
   <!-- Open Graph Meta Tags (og:image can be updated via CONFIG.ogImage or directly below) -->
-  <meta property="og:title" content="Lauretta &amp; Jeremiah | 9 January 2027" />
+  <meta property="og:title" content="Lauretta &amp; Nanlyan | 9 January 2027" />
   <meta property="og:description" content="Join us as we celebrate our wedding on 9 January 2027" />
   <meta property="og:type" content="website" />
   <meta property="og:image" id="meta-og-image" content="" />
@@ -915,6 +915,33 @@
 
     .hero-cta-wrap {
       margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .hero-live-btn {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--light-text);
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(59, 15, 18, 0.35);
+      transition: opacity 250ms ease, border-color 250ms ease;
+      cursor: pointer;
+    }
+
+    .hero-live-btn:hover,
+    .hero-live-btn:focus-visible {
+      opacity: 0.72;
+      border-bottom-color: var(--light-text);
+    }
+
+    .hero-live-btn[hidden] {
+      display: none;
     }
 
     .hero-countdown {
@@ -926,25 +953,6 @@
       letter-spacing: 0.12em;
       color: var(--light-muted);
       font-variant-numeric: tabular-nums;
-    }
-
-    /* Hero Off-Centre Photos (mobile sizing first) */
-    .hero-photo-left {
-      position: absolute;
-      top: 84px;
-      left: 20px;
-      width: 90px;
-      aspect-ratio: 1 / 1;
-      z-index: 2;
-    }
-
-    .hero-photo-right {
-      position: absolute;
-      bottom: 24px;
-      right: 20px;
-      width: 100px;
-      aspect-ratio: 3 / 4;
-      z-index: 2;
     }
 
     @media (min-width: 768px) {
@@ -986,18 +994,6 @@
 
       .hero-names {
         font-size: clamp(3.2rem, 10vw, 8rem);
-      }
-
-      .hero-photo-left {
-        left: 2vw;
-        top: max(108px, 12%);
-        width: clamp(110px, 14vw, 190px);
-      }
-
-      .hero-photo-right {
-        right: 4vw;
-        bottom: 8%;
-        width: clamp(120px, 14vw, 190px);
       }
     }
 
@@ -2261,31 +2257,6 @@
       outline-offset: 2px;
     }
 
-    .map-modal-panel {
-      max-width: 680px;
-    }
-
-    .map-embed-wrap {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      border: 1px solid var(--line-dark);
-      overflow: hidden;
-      background-color: #2C0B0D;
-    }
-
-    .map-embed-wrap iframe {
-      display: block;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    .map-modal-actions {
-      margin-top: 20px;
-      display: flex;
-      justify-content: flex-end;
-    }
-
     .map-external-link {
       font-family: var(--font-body);
       font-size: 11px;
@@ -2303,11 +2274,132 @@
     }
 
     /* =========================================================================
+       LIVE STREAM MODAL & NOTICE
+       ========================================================================= */
+    .livestream-modal-panel {
+      max-width: 760px;
+      max-height: calc(100vh - 40px);
+      max-height: calc(100dvh - 40px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .livestream-notice {
+      padding: clamp(40px, 8vw, 80px) clamp(20px, 4vw, 44px);
+      border: 1px solid var(--line-dark);
+      background-color: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .livestream-notice[hidden],
+    .livestream-frame[hidden],
+    .livestream-actions[hidden] {
+      display: none;
+    }
+
+    .livestream-notice__line {
+      display: block;
+      width: 40px;
+      height: 1px;
+      background-color: var(--line-dark);
+    }
+
+    .livestream-notice__line--bottom {
+      margin-top: 24px;
+    }
+
+    .livestream-notice__label {
+      margin-top: 24px;
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--dark-muted);
+    }
+
+    .livestream-notice__line1 {
+      margin-top: 16px;
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: clamp(1.6rem, 4.5vw, 2.6rem);
+      line-height: 1.15;
+      color: var(--dark-text);
+    }
+
+    .livestream-notice__line2 {
+      margin-top: 8px;
+      font-family: var(--font-display);
+      font-weight: 300;
+      text-transform: uppercase;
+      font-size: clamp(2.6rem, 8vw, 5rem);
+      line-height: 1;
+      letter-spacing: 0.02em;
+      color: var(--dark-text);
+    }
+
+    .livestream-notice__line3 {
+      margin-top: 16px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--dark-muted);
+    }
+
+    .livestream-notice__countdown {
+      margin-top: 16px;
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--dark-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .livestream-notice__note {
+      margin-top: 24px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--dark-muted);
+      max-width: 420px;
+    }
+
+    .livestream-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 1px solid var(--line-dark);
+      overflow: hidden;
+      background-color: #2C0B0D;
+    }
+
+    .livestream-frame iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .livestream-actions {
+      margin-top: 20px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* =========================================================================
        FLOATING MUTE / UNMUTE SOUND BUTTON
        ========================================================================= */
     .music-btn {
       position: fixed;
-      left: calc(20px + env(safe-area-inset-left));
+      right: calc(20px + env(safe-area-inset-right));
       bottom: calc(20px + env(safe-area-inset-bottom));
       z-index: 900;
       width: 48px;
@@ -2385,13 +2477,13 @@
                   <span class="inside__monogram-letters">
                     <span class="monogram-l" data-config="monogramLeft">L</span>
                     <span class="monogram-amp" data-config="monogramAmp">&amp;</span>
-                    <span class="monogram-j" data-config="monogramRight">J</span>
+                    <span class="monogram-j" data-config="monogramRight">N</span>
                   </span>
                 </div>
                 <p class="inside__item inside__families">TOGETHER WITH THEIR FAMILIES</p>
                 <p class="inside__item inside__names">
                   <span data-config="heroNameLine1">LAURETTA &amp;</span>
-                  <span data-config="heroNameLine2">JEREMIAH</span>
+                  <span data-config="heroNameLine2">NANLYAN</span>
                 </p>
                 <p class="inside__item inside__day">SATURDAY</p>
                 <p class="inside__item inside__date">9 JANUARY 2027</p>
@@ -2407,12 +2499,12 @@
                     <span class="cover__monogram-letters">
                       <span class="monogram-l" data-config="monogramLeft">L</span>
                       <span class="monogram-amp" data-config="monogramAmp">&amp;</span>
-                      <span class="monogram-j" data-config="monogramRight">J</span>
+                      <span class="monogram-j" data-config="monogramRight">N</span>
                     </span>
                   </div>
                   <p class="cover__line cover__names">
                     <span data-config="heroNameLine1">LAURETTA &amp;</span>
-                    <span data-config="heroNameLine2">JEREMIAH</span>
+                    <span data-config="heroNameLine2">NANLYAN</span>
                   </p>
                   <p class="cover__line cover__date">9 JANUARY 2027</p>
                   <p class="cover__line cover__guest" id="gateGuest" hidden></p>
@@ -2463,17 +2555,17 @@
 
     <!-- Centered hero typography -->
     <div class="hero-content">
-      <div class="monogram" id="hero-monogram" aria-label="Monogram L and J">
+      <div class="monogram" id="hero-monogram" aria-label="Monogram L and N">
         <div class="monogram-inner" aria-hidden="true">
           <span class="monogram-l" data-config="monogramLeft">L</span>
           <span class="monogram-amp" data-config="monogramAmp">&amp;</span>
-          <span class="monogram-j" data-config="monogramRight">J</span>
+          <span class="monogram-j" data-config="monogramRight">N</span>
         </div>
       </div>
 
       <h1 class="hero-names">
         <span class="line-mask"><span class="line-inner" data-config="heroNameLine1">LAURETTA &amp;</span></span>
-        <span class="line-mask"><span class="line-inner" data-config="heroNameLine2">JEREMIAH</span></span>
+        <span class="line-mask"><span class="line-inner" data-config="heroNameLine2">NANLYAN</span></span>
       </h1>
 
       <div class="hero-date-block">
@@ -2483,6 +2575,13 @@
 
       <div class="hero-cta-wrap">
         <a href="#rsvp" class="double-ellipse-btn" id="hero-rsvp-btn">RSVP NOW</a>
+        <button
+          type="button"
+          class="hero-live-btn"
+          id="open-live-stream-btn"
+          aria-haspopup="dialog"
+          aria-controls="livestream-modal"
+        >WATCH LIVE STREAM</button>
       </div>
 
       <p class="hero-countdown" id="hero-countdown" aria-live="off">
@@ -2535,11 +2634,11 @@
          ===================================================================== -->
     <section id="the-couple" class="section-dark section-pad couple-section" data-theme="dark">
       <div class="container">
-        <div class="monogram" aria-label="Monogram L and J">
+        <div class="monogram" aria-label="Monogram L and N">
           <div class="monogram-inner" aria-hidden="true">
             <span class="monogram-l" data-config="monogramLeft">L</span>
             <span class="monogram-amp" data-config="monogramAmp">&amp;</span>
-            <span class="monogram-j" data-config="monogramRight">J</span>
+            <span class="monogram-j" data-config="monogramRight">N</span>
           </div>
         </div>
 
@@ -2567,7 +2666,7 @@ As she prepares to begin this new chapter of life, Lauretta is filled with grati
           <!-- Groom Column -->
           <div class="couple-col couple-col-groom">
             <div class="photo-frame couple-arch" id="frame-groom">
-              <img id="img-groom" src="jerry.png" alt="Portrait of Jeremiah Longs, the Groom" />
+              <img id="img-groom" src="jerry.png" alt="Portrait of Nanlyan Longs, the Groom" />
               <span class="photo-placeholder-label" aria-hidden="true">PHOTO</span>
             </div>
             <p class="couple-bio couple-meta" data-config="groomBio">Nanlyan Samuel Longs is a passionate Multimedia Specialist, creative storyteller, and media professional with a love for creativity, innovation, and purposeful living. He was born in Plateau State Nigeria, and finished his first degree in University of Abuja in the year 2021. He is dedicated to using his skills and talents to inspire, inform, and make meaningful contributions to the lives of others and God's kingdom growth
@@ -2575,7 +2674,7 @@ As she prepares to begin this new chapter of life, Lauretta is filled with grati
 Beyond his professional pursuits, Nanlyan is a born again Christian and fellowships with Holiness Revival Movement worldwide (a non denominational ministry) he is a man who values faith, Holiness, family, love, and personal growth in Christ. He believes in God's timing, the beauty of genuine companionship, and the importance of building a life founded on truth, righteousness, love, trust, patience, and shared purpose in making heaven.
 
 As he begins this beautiful new chapter, Nanlyan is grateful to God for the journey, the lessons, and the gift of finding a lifelong companion. He looks forward to building a godly home filled with Holiness, God's presence, truth, understanding, and everlasting love.</p>
-            <p class="couple-name couple-meta" data-config="groomShortName">Jeremiah Longs</p>
+            <p class="couple-name couple-meta" data-config="groomShortName">Nanlyan Longs</p>
             <p class="couple-role couple-meta" data-config="groomRole">Groom</p>
           </div>
         </div>
@@ -2762,12 +2861,12 @@ As he begins this beautiful new chapter, Nanlyan is grateful to God for the jour
 
         <div class="closing-bottom">
           <h2 class="closing-names">
-            <span class="line-mask"><span class="line-inner" data-config="closingNameLine1">JEREMIAH &amp;</span></span>
+            <span class="line-mask"><span class="line-inner" data-config="closingNameLine1">NANLYAN &amp;</span></span>
             <span class="line-mask"><span class="line-inner" data-config="closingNameLine2">LAURETTA</span></span>
           </h2>
           <p class="closing-date" data-config="closingDate">9 JANUARY 2027</p>
           <div class="closing-line" aria-hidden="true"></div>
-          <p class="closing-hashtag" data-config="hashtag">#LAURETTAandJEREMIAH</p>
+          <p class="closing-hashtag" data-config="hashtag">#LAURETTAandNANLYAN</p>
 
           <footer class="site-footer">
             <p>Thanks for coming</p>
@@ -2847,46 +2946,44 @@ As he begins this beautiful new chapter, Nanlyan is grateful to God for the jour
   </div>
 
   <!-- =======================================================================
-       MAP MODAL
+       LIVE STREAM MODAL
        ======================================================================= -->
   <div
     class="modal-backdrop"
-    id="map-modal"
+    id="livestream-modal"
     role="dialog"
     aria-modal="true"
-    aria-labelledby="map-modal-title"
+    aria-labelledby="livestream-modal-title"
     aria-hidden="true"
   >
-    <div class="modal-panel map-modal-panel">
-      <button type="button" class="modal-close-btn" id="close-map-modal" aria-label="Close map modal">
+    <div class="modal-panel livestream-modal-panel">
+      <button type="button" class="modal-close-btn" id="close-livestream-modal" aria-label="Close live stream modal">
         &times;
       </button>
 
-      <h2 class="modal-title" id="map-modal-title">Venue Map</h2>
+      <h2 class="modal-title" id="livestream-modal-title">LIVE STREAM</h2>
 
-      <div class="map-embed-wrap">
-        <iframe
-          id="venue-map-iframe"
-          title="Holiness Revival Movement Worldwide Map"
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d252239.84397231016!2d7.368509150000001!3d8.94932085!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x104e730033622719%3A0x35f3e9fab6726aca!2sHOLINESS%20REVIVAL%20MOVEMENT%20WORLDWIDE!5e0!3m2!1sen!2sng!4v1794651073052!5m2!1sen!2sng"
-          width="600"
-          height="450"
-          style="border:0;"
-          allowfullscreen=""
-          loading="lazy"
-          referrerpolicy="strict-origin-when-cross-origin"
-        ></iframe>
+      <div class="livestream-notice" id="livestream-notice" hidden>
+        <span class="livestream-notice__line" aria-hidden="true"></span>
+        <p class="livestream-notice__label" id="livestream-notice-label"></p>
+        <p class="livestream-notice__line1" id="livestream-notice-line1"></p>
+        <p class="livestream-notice__line2" id="livestream-notice-line2"></p>
+        <p class="livestream-notice__line3" id="livestream-notice-line3"></p>
+        <p class="livestream-notice__countdown" id="livestream-countdown" aria-live="off"></p>
+        <span class="livestream-notice__line livestream-notice__line--bottom" aria-hidden="true"></span>
+        <p class="livestream-notice__note" id="livestream-notice-note"></p>
       </div>
 
-      <div class="map-modal-actions">
+      <div class="livestream-frame" id="livestream-frame" hidden></div>
+
+      <div class="livestream-actions" id="livestream-actions" hidden>
         <a
-          id="open-google-maps-external"
+          id="livestream-youtube-link"
           class="map-external-link"
-          href="https://maps.google.com/?cid=3887708166362917578"
           target="_blank"
           rel="noopener noreferrer"
         >
-          OPEN IN GOOGLE MAPS
+          OPEN ON YOUTUBE
         </a>
       </div>
     </div>
@@ -2930,26 +3027,21 @@ As he begins this beautiful new chapter, Nanlyan is grateful to God for the jour
        ======================================================================= */
     const CONFIG = {
       // Couple Details
-      displayNames: "Lauretta & Jeremiah",
-      closingDisplayNames: "Jeremiah & Lauretta",
-      wordmarkLine1: "Lauretta &",
-      wordmarkLine2: "Jeremiah",
+      displayNames: "Lauretta & Nanlyan",
       heroNameLine1: "LAURETTA &",
-      heroNameLine2: "JEREMIAH",
-      closingNameLine1: "JEREMIAH &",
+      heroNameLine2: "NANLYAN",
+      closingNameLine1: "NANLYAN &",
       closingNameLine2: "LAURETTA",
       monogramLeft: "L",
       monogramAmp: "&",
-      monogramRight: "J",
+      monogramRight: "N",
 
-      brideFullName: "Lauretta Ezichi Duru",
       brideShortName: "Lauretta Duru",
       brideRole: "Bride",
       brideBio:
         "Ezichi Duru Lauretta is a native of Imo state Nigeria, born in Sokoto state Nigeria. she obtained her first degree in Pure Chemistry from Usman danfodio University sokoto and pursing a Post Graduate Diploma in Education. Born to a Christian family of 8 she gave her life to Christ in 2014 and has been a member of Holiness Revival Movement worldwide since then. She's self employed and runs a fashion design brand called Lana's Fashion House. Where she has sewn amazing clothings and apparel.\n\nShe's a beautiful soul whose life reflects grace, kindness, strength, and a heart full of love. She is a woman who values faith, family, meaningful lifestyle, and the beauty of living a purposeful life.\n\nAs she prepares to begin this new chapter of life, Lauretta is filled with gratitude to God for His love, guidance, and the gift of finding a lifelong partner. She looks forward to building a home rooted in Christ, friendship, purpose, joy, Holiness and unconditional love.",
 
-      groomFullName: "Nanlyan Samuel Longs (also known as Jeremiah Longs)",
-      groomShortName: "Jeremiah Longs",
+      groomShortName: "Nanlyan Longs",
       groomRole: "Groom",
       groomBio:
         "Nanlyan Samuel Longs is a passionate Multimedia Specialist, creative storyteller, and media professional with a love for creativity, innovation, and purposeful living. He was born in Plateau State Nigeria, and finished his first degree in University of Abuja in the year 2021. He is dedicated to using his skills and talents to inspire, inform, and make meaningful contributions to the lives of others and God's kingdom growth\n\nBeyond his professional pursuits, Nanlyan is a born again Christian and fellowships with Holiness Revival Movement worldwide (a non denominational ministry) he is a man who values faith, Holiness, family, love, and personal growth in Christ. He believes in God's timing, the beauty of genuine companionship, and the importance of building a life founded on truth, righteousness, love, trust, patience, and shared purpose in making heaven.\n\nAs he begins this beautiful new chapter, Nanlyan is grateful to God for the journey, the lessons, and the gift of finding a lifelong companion. He looks forward to building a godly home filled with Holiness, God's presence, truth, understanding, and everlasting love.",
@@ -2960,15 +3052,13 @@ As he begins this beautiful new chapter, Nanlyan is grateful to God for the jour
       storyText:
         "Two hearts, one quiet promise. What began as friendship grew into love, and on 9 January 2027 we begin forever.",
       scriptQuote: "And so the adventure begins.",
-      hashtag: "#LAURETTAandJEREMIAH",
+      hashtag: "#LAURETTAandNANLYAN",
 
       // Date, Time & Countdown (Africa/Lagos UTC+1)
       heroDateMain: "9 JANUARY",
       heroDateSub: "2027, SATURDAY",
       closingDate: "9 JANUARY 2027",
       weddingISO: "2027-01-09T09:00:00+01:00",
-      mapEmbedUrl:
-        "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d252239.84397231016!2d7.368509150000001!3d8.94932085!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x104e730033622719%3A0x35f3e9fab6726aca!2sHOLINESS%20REVIVAL%20MOVEMENT%20WORLDWIDE!5e0!3m2!1sen!2sng!4v1794651073052!5m2!1sen!2sng",
 
       // Events (Wedding & Traditional)
       events: {
@@ -2980,22 +3070,26 @@ As he begins this beautiful new chapter, Nanlyan is grateful to God for the jour
           venueLine1: "Holiness Revival Movement Garki HQ",
           venueLine2: "Abuja Church Auditorium",
           addressText: "Behind Customary Court, Galadimawa, Abuja",
-          colors: [], // optional colour of the day. Empty = row hidden
+          colors: [
+            { name: "Oxblood", hex: "#4A1518" },
+            { name: "Cream", hex: "#F3E9D2" },
+            { name: "Mint Green", hex: "#98D8B8" }
+          ],
           mapUrl:
             "https://www.google.com/maps/search/?api=1&query=Holiness+Revival+Movement+Garki+HQ+Abuja+Church+Auditorium+Galadimawa+Abuja",
           familiesNote:
             "Families of Mr & Mrs Humphrey Chinedu Duru (Imo State) and Pastor & Mrs Sani Samuel Longs (Plateau State)",
           calendar: {
-            title: "Wedding of Lauretta & Jeremiah",
+            title: "Wedding of Lauretta & Nanlyan",
             start: "2027-01-09T08:00:00Z", // 9:00 AM Africa/Lagos
             end: "2027-01-09T12:00:00Z",   // 1:00 PM Africa/Lagos
             location:
               "Holiness Revival Movement Garki HQ, Abuja Church Auditorium, Behind Customary Court, Galadimawa, Abuja, Nigeria",
             description:
-              "Join us as Lauretta Ezichi Duru and Nanlyan Samuel Longs (Jeremiah) celebrate their wedding. Contact: +2348052521997",
+              "Join us as Lauretta Ezichi Duru and Nanlyan Samuel Longs celebrate their wedding. Colours of the day: Oxblood, Cream, and Mint Green. Contact: +2348052521997",
             reminders: [10080, 1440, 120],
-            filename: "Lauretta-and-Jeremiah-Wedding.ics",
-            uid: "lauretta-jeremiah-wedding-20270109@wedding"
+            filename: "Lauretta-and-Nanlyan-Wedding.ics",
+            uid: "lauretta-nanlyan-wedding-20270109@wedding"
           }
         },
         traditional: {
@@ -3010,17 +3104,18 @@ As he begins this beautiful new chapter, Nanlyan is grateful to God for the jour
             { name: "Navy Blue", hex: "#1B2A4A" }
           ],
           mapUrl: "https://maps.app.goo.gl/wVUQ38cAjksWWdVf7?g_st=aw",
-          familiesNote: "", // empty = hidden
+          familiesNote:
+            "Families of Mr & Mrs Humphrey Chinedu Duru (Imo State) and Pastor & Mrs Sani Samuel Longs (Plateau State)",
           calendar: {
-            title: "Traditional Wedding of Lauretta & Jeremiah",
+            title: "Traditional Wedding of Lauretta & Nanlyan",
             start: "2027-01-02T09:00:00Z", // 10:00 AM Africa/Lagos
             end: "2027-01-02T14:00:00Z",   // 3:00 PM Africa/Lagos
             location: "Isiala Mbano Town, Imo State, Nigeria",
             description:
-              "Join us for the traditional wedding of Lauretta Ezichi Duru and Nanlyan Samuel Longs (Jeremiah). Colours of the day: Sky Blue and Navy Blue. Contact: +2348052521997",
+              "Join us for the traditional wedding of Lauretta Ezichi Duru and Nanlyan Samuel Longs. Colours of the day: Sky Blue and Navy Blue. Contact: +2348052521997",
             reminders: [10080, 1440, 120],
-            filename: "Lauretta-and-Jeremiah-Traditional-Wedding.ics",
-            uid: "lauretta-jeremiah-traditional-20270102@wedding"
+            filename: "Lauretta-and-Nanlyan-Traditional-Wedding.ics",
+            uid: "lauretta-nanlyan-traditional-20270102@wedding"
           }
         }
       },
@@ -3053,7 +3148,28 @@ As he begins this beautiful new chapter, Nanlyan is grateful to God for the jour
       showGate: true, // Keep true in production. The gate must always show.
       gateButtonText: "OPEN INVITATION",
       musicSrc: "wedding%20song.mp3", // path or direct URL to an mp3 file. Empty string = no music and no button.
-      musicVolume: 0.25,     // 0 to 1
+      musicVolume: 0.75,     // 0 to 1
+      liveStream: {
+        enabled: true,
+        buttonText: "WATCH LIVE STREAM",
+        modalTitle: "LIVE STREAM",
+
+        // LEAVE BOTH EMPTY UNTIL THE WEDDING DAY. While empty, the modal shows the notice below.
+        youtubeVideoId: "",
+        youtubeChannelId: "",
+        fallbackUrl: "",
+
+        // Notice shown while no stream is set
+        noticeLabel: "WEDDING LIVE STREAM",
+        noticeLine1: "Wedding live stream begins",
+        noticeLine2: "10:00 AM",
+        noticeLine3: "9th January, 2027",
+        noticeNote: "Come back to this page on the day and tap Watch Live Stream to join us.",
+
+        // OPTIONAL: if set (ISO time), the player will not load before this moment even if an ID is filled in.
+        // Example: "2027-01-09T08:30:00+01:00". Leave "" to disable.
+        showPlayerFrom: ""
+      },
       gifts: {
         enabled: true,
         label: "GIFT DETAILS",
@@ -3083,8 +3199,6 @@ As he begins this beautiful new chapter, Nanlyan is grateful to God for the jour
       photosBlackAndWhite: false,
       ogImage: "",
       images: {
-        heroLeft: "",
-        heroRight: "",
         bride: "Lana.png",
         groom: "jerry.png"
       }
@@ -3109,8 +3223,6 @@ As he begins this beautiful new chapter, Nanlyan is grateful to God for the jour
       document.body.classList.toggle("photos-bw", Boolean(CONFIG.photosBlackAndWhite));
 
       const imageSlots = [
-        { src: CONFIG.images.heroLeft, imgId: "img-hero-left", frameId: "frame-hero-left" },
-        { src: CONFIG.images.heroRight, imgId: "img-hero-right", frameId: "frame-hero-right" },
         { src: CONFIG.images.bride, imgId: "img-bride", frameId: "frame-bride" },
         { src: CONFIG.images.groom, imgId: "img-groom", frameId: "frame-groom" }
       ];
@@ -3143,17 +3255,6 @@ As he begins this beautiful new chapter, Nanlyan is grateful to God for the jour
           frame.classList.add("is-empty");
         }
       });
-
-      const mapExternalLink = document.getElementById("open-google-maps-external");
-      const mapIframe = document.getElementById("venue-map-iframe");
-      const weddingMapUrl =
-        CONFIG.events && CONFIG.events.wedding && CONFIG.events.wedding.mapUrl;
-      if (mapExternalLink && weddingMapUrl) {
-        mapExternalLink.href = weddingMapUrl;
-      }
-      if (mapIframe && CONFIG.mapEmbedUrl) {
-        mapIframe.src = CONFIG.mapEmbedUrl;
-      }
     })();
 
     /* =======================================================================
@@ -4148,11 +4249,11 @@ As he begins this beautiful new chapter, Nanlyan is grateful to God for the jour
         const lines = [
           "BEGIN:VCALENDAR",
           "VERSION:2.0",
-          "PRODID:-//Lauretta and Jeremiah//Wedding//EN",
+          "PRODID:-//Lauretta and Nanlyan//Wedding//EN",
           "CALSCALE:GREGORIAN",
           "METHOD:PUBLISH",
           "BEGIN:VEVENT",
-          "UID:" + (cal.uid || "lauretta-jeremiah-" + eventKey + "@wedding"),
+          "UID:" + (cal.uid || "lauretta-nanlyan-" + eventKey + "@wedding"),
           "DTSTAMP:" + toUtcStamp(new Date()),
           "DTSTART:" + toUtcStamp(cal.start),
           "DTEND:" + toUtcStamp(cal.end),
@@ -5275,20 +5376,193 @@ As he begins this beautiful new chapter, Nanlyan is grateful to God for the jour
     })();
 
     /* =======================================================================
-       VENUE MAP MODAL
+       LIVE STREAM MODAL
        ======================================================================= */
-    (function initMapModal() {
-      const openLink = document.getElementById("view-map-link");
-      const closeBtn = document.getElementById("close-map-modal");
-      const modal = document.getElementById("map-modal");
-      if (!openLink || !closeBtn || !modal) return;
+    (function initLiveStreamModal() {
+      const cfg = CONFIG.liveStream || {};
+      const openBtn = document.getElementById("open-live-stream-btn");
+      const closeBtn = document.getElementById("close-livestream-modal");
+      const modal = document.getElementById("livestream-modal");
+      if (!openBtn || !closeBtn || !modal) return;
+
+      if (cfg.enabled === false) {
+        openBtn.hidden = true;
+        return;
+      }
+
+      const cleanStr = (val) => (typeof val === "string" ? val.trim() : "");
+      if (cleanStr(cfg.buttonText)) {
+        openBtn.textContent = cleanStr(cfg.buttonText);
+      }
+
+      const titleEl = document.getElementById("livestream-modal-title");
+      if (titleEl && cleanStr(cfg.modalTitle)) {
+        titleEl.textContent = cleanStr(cfg.modalTitle);
+      }
 
       const panel = modal.querySelector(".modal-panel");
+      const noticeEl = document.getElementById("livestream-notice");
+      const noticeLabelEl = document.getElementById("livestream-notice-label");
+      const noticeLine1El = document.getElementById("livestream-notice-line1");
+      const noticeLine2El = document.getElementById("livestream-notice-line2");
+      const noticeLine3El = document.getElementById("livestream-notice-line3");
+      const countdownEl = document.getElementById("livestream-countdown");
+      const noticeNoteEl = document.getElementById("livestream-notice-note");
+      const frameEl = document.getElementById("livestream-frame");
+      const actionsEl = document.getElementById("livestream-actions");
+      const youtubeLinkEl = document.getElementById("livestream-youtube-link");
+
       const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const streamTargetMs = Date.UTC(2027, 0, 9, 9, 0, 0); // 10:00 AM Africa/Lagos (UTC+1)
+
       let lastFocused = null;
+      let countdownTimer = null;
+      let resumeMusicOnClose = false;
+
+      function isGateOpen() {
+        const gateEl = document.getElementById("gate");
+        return Boolean(
+          document.documentElement.classList.contains("gate-locked") ||
+          (gateEl && gateEl.style.display !== "none" && getComputedStyle(gateEl).display !== "none")
+        );
+      }
+
+      function pad2(n) {
+        return String(n).padStart(2, "0");
+      }
+
+      function stopCountdown() {
+        if (countdownTimer) {
+          clearInterval(countdownTimer);
+          countdownTimer = null;
+        }
+      }
+
+      function updateNoticeCountdown() {
+        if (!countdownEl) return;
+        const diff = streamTargetMs - Date.now();
+        if (diff <= 0) {
+          countdownEl.textContent = "WE ARE ABOUT TO GO LIVE";
+          return;
+        }
+        const totalSeconds = Math.floor(diff / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+        countdownEl.textContent =
+          pad2(days) +
+          " DAYS : " +
+          pad2(hours) +
+          " HRS : " +
+          pad2(minutes) +
+          " MIN : " +
+          pad2(seconds) +
+          " SEC";
+      }
+
+      function clearPlayer() {
+        if (frameEl) {
+          frameEl.replaceChildren();
+          frameEl.hidden = true;
+        }
+        if (youtubeLinkEl) {
+          youtubeLinkEl.removeAttribute("href");
+        }
+        if (actionsEl) {
+          actionsEl.hidden = true;
+        }
+      }
+
+      function showNoticeMode() {
+        clearPlayer();
+        stopCountdown();
+
+        if (noticeLabelEl) noticeLabelEl.textContent = cleanStr(cfg.noticeLabel);
+        if (noticeLine1El) noticeLine1El.textContent = cleanStr(cfg.noticeLine1);
+        if (noticeLine2El) noticeLine2El.textContent = cleanStr(cfg.noticeLine2);
+        if (noticeLine3El) noticeLine3El.textContent = cleanStr(cfg.noticeLine3);
+        if (noticeNoteEl) noticeNoteEl.textContent = cleanStr(cfg.noticeNote);
+
+        updateNoticeCountdown();
+        countdownTimer = setInterval(updateNoticeCountdown, 1000);
+
+        if (noticeEl) noticeEl.hidden = false;
+      }
+
+      function showPlayerMode(videoId, channelId) {
+        stopCountdown();
+        if (noticeEl) noticeEl.hidden = true;
+        clearPlayer();
+
+        const embedUrl = videoId
+          ? "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId) + "?autoplay=1&rel=0"
+          : "https://www.youtube-nocookie.com/embed/live_stream?channel=" + encodeURIComponent(channelId) + "&autoplay=1&rel=0";
+
+        if (frameEl) {
+          const iframe = document.createElement("iframe");
+          iframe.src = embedUrl;
+          iframe.title = cleanStr(cfg.modalTitle) || "Wedding Live Stream";
+          iframe.setAttribute(
+            "allow",
+            "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          );
+          iframe.allowFullscreen = true;
+          iframe.referrerPolicy = "strict-origin-when-cross-origin";
+          frameEl.appendChild(iframe);
+          frameEl.hidden = false;
+        }
+
+        if (youtubeLinkEl && actionsEl) {
+          const fallback = cleanStr(cfg.fallbackUrl);
+          const safeFallback = /^https?:\/\//i.test(fallback) ? fallback : "";
+          const watchUrl =
+            safeFallback ||
+            (videoId
+              ? "https://www.youtube.com/watch?v=" + encodeURIComponent(videoId)
+              : "https://www.youtube.com/channel/" + encodeURIComponent(channelId) + "/live");
+          youtubeLinkEl.href = watchUrl;
+          actionsEl.hidden = false;
+        }
+      }
+
+      function shouldShowPlayer() {
+        const videoId = cleanStr(cfg.youtubeVideoId);
+        const channelId = cleanStr(cfg.youtubeChannelId);
+        if (!videoId && !channelId) return false;
+
+        const showFromStr = cleanStr(cfg.showPlayerFrom);
+        if (showFromStr) {
+          const showFromMs = Date.parse(showFromStr);
+          if (Number.isFinite(showFromMs) && Date.now() < showFromMs) {
+            return false;
+          }
+        }
+        return true;
+      }
 
       function openModal() {
         lastFocused = document.activeElement;
+
+        const usePlayer = shouldShowPlayer();
+        if (usePlayer) {
+          if (
+            typeof window.isBackgroundMusicActive === "function" &&
+            window.isBackgroundMusicActive()
+          ) {
+            resumeMusicOnClose = true;
+            if (typeof window.stopBackgroundMusic === "function") {
+              window.stopBackgroundMusic();
+            }
+          } else {
+            resumeMusicOnClose = false;
+          }
+          showPlayerMode(cleanStr(cfg.youtubeVideoId), cleanStr(cfg.youtubeChannelId));
+        } else {
+          resumeMusicOnClose = false;
+          showNoticeMode();
+        }
+
         modal.classList.add("is-open");
         modal.setAttribute("aria-hidden", "false");
         document.body.style.overflow = "hidden";
@@ -5310,10 +5584,24 @@ As he begins this beautiful new chapter, Nanlyan is grateful to God for the jour
 
       function closeModal() {
         const finishClose = () => {
+          stopCountdown();
+          clearPlayer();
+          if (noticeEl) noticeEl.hidden = true;
+
           modal.classList.remove("is-open");
           modal.setAttribute("aria-hidden", "true");
           document.body.style.overflow = "";
-          if (window.__lenis) window.__lenis.start();
+          if (window.__lenis && !isGateOpen()) {
+            window.__lenis.start();
+          }
+
+          if (resumeMusicOnClose) {
+            resumeMusicOnClose = false;
+            if (typeof window.startBackgroundMusic === "function") {
+              window.startBackgroundMusic();
+            }
+          }
+
           if (lastFocused && typeof lastFocused.focus === "function") {
             lastFocused.focus();
           }
@@ -5330,12 +5618,7 @@ As he begins this beautiful new chapter, Nanlyan is grateful to God for the jour
         }
       }
 
-      openLink.addEventListener("click", (e) => {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-        e.preventDefault();
-        openModal();
-      });
-
+      openBtn.addEventListener("click", openModal);
       closeBtn.addEventListener("click", closeModal);
 
       modal.addEventListener("click", (e) => {
@@ -5550,6 +5833,7 @@ As he begins this beautiful new chapter, Nanlyan is grateful to God for the jour
       const heroNameLines = gsap.utils.toArray(".hero-names .line-inner");
       const heroDateLines = gsap.utils.toArray(".hero-date-main, .hero-date-sub");
       const heroBtn = document.getElementById("hero-rsvp-btn");
+      const heroLiveBtn = document.getElementById("open-live-stream-btn");
       const heroCountdown = document.getElementById("hero-countdown");
       const heroNavItems = gsap.utils.toArray(
         ".desktop-nav a, .mobile-menu-btn"
@@ -5560,6 +5844,7 @@ As he begins this beautiful new chapter, Nanlyan is grateful to God for the jour
         gsap.set(heroNameLines, { yPercent: 145 });
         gsap.set(heroDateLines, { opacity: 0, y: 16 });
         gsap.set(heroBtn, { opacity: 0, "--ellipse-rotate": "-8deg" });
+        if (heroLiveBtn && !heroLiveBtn.hidden) gsap.set(heroLiveBtn, { opacity: 0, y: 8 });
         gsap.set(heroCountdown, { opacity: 0 });
         gsap.set(heroNavItems, { opacity: 0, y: -8 });
       }
@@ -5577,6 +5862,7 @@ As he begins this beautiful new chapter, Nanlyan is grateful to God for the jour
               heroNameLines,
               heroDateLines,
               heroBtn,
+              heroLiveBtn,
               heroCountdown,
               heroNavItems
             ],
@@ -5636,6 +5922,16 @@ As he begins this beautiful new chapter, Nanlyan is grateful to God for the jour
               ease: "power3.out"
             },
             "-=0.8"
+          )
+          .to(
+            heroLiveBtn,
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.9,
+              ease: "power3.out"
+            },
+            "-=0.9"
           )
           .to(
             heroCountdown,
@@ -6646,15 +6942,26 @@ As he begins this beautiful new chapter, Nanlyan is grateful to God for the jour
         CONFIG.musicVolume >= 0 &&
         CONFIG.musicVolume <= 1
           ? CONFIG.musicVolume
-          : 0.25;
+          : 0.75;
 
-      const bgm = new Audio(musicSrc);
+      const bgm = new Audio();
+      bgm.src = musicSrc;
       bgm.loop = true;
       bgm.preload = "auto";
-      bgm.volume = 0;
 
+      function setVolumeSafe(vol) {
+        const clamped = Math.max(0, Math.min(1, vol));
+        try {
+          bgm.volume = clamped;
+        } catch (e) {}
+      }
+
+      setVolumeSafe(targetVolume);
+
+      let desiredPlaying = false;
       let isPlaying = false;
-      let isMuted = false;
+      let isMuted = true;
+      let playRequestId = 0;
       let resumeAfterHidden = false;
       let buttonRevealed = false;
       const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -6669,7 +6976,7 @@ As he begins this beautiful new chapter, Nanlyan is grateful to God for the jour
 
       function updateButtonState() {
         if (!musicBtn) return;
-        const soundActive = isPlaying && !isMuted;
+        const soundActive = (desiredPlaying || isPlaying) && !isMuted;
         musicBtn.classList.toggle("is-playing", soundActive);
         musicBtn.classList.toggle("is-muted", !soundActive);
         musicBtn.setAttribute("aria-pressed", soundActive ? "false" : "true");
@@ -6677,6 +6984,10 @@ As he begins this beautiful new chapter, Nanlyan is grateful to God for the jour
         musicBtn.setAttribute("aria-label", label);
         musicBtn.setAttribute("title", label);
       }
+
+      window.isBackgroundMusicActive = function () {
+        return (desiredPlaying || isPlaying) && !isMuted;
+      };
 
       window.revealMusicButton = function () {
         if (!musicBtn || !musicBtn.isConnected || buttonRevealed) return;
@@ -6688,79 +6999,89 @@ As he begins this beautiful new chapter, Nanlyan is grateful to God for the jour
           gsap.fromTo(
             musicBtn,
             { y: 10 },
-            { y: 0, duration: 0.6, ease: "power3.out" }
+            { y: 0, duration: 0.6, ease: "power3.out", clearProps: "transform" }
           );
         }
       };
 
       window.startBackgroundMusic = function () {
+        const reqId = ++playRequestId;
+        desiredPlaying = true;
+        applySiteMute(false);
+        setVolumeSafe(targetVolume);
+        updateButtonState();
+
         try {
-          if (typeof gsap !== "undefined") {
-            gsap.killTweensOf(bgm);
+          if (bgm.error) {
+            bgm.load();
           }
-          applySiteMute(false);
           const playPromise = bgm.play();
           const onSuccess = () => {
-            isPlaying = true;
-            updateButtonState();
-            if (typeof gsap !== "undefined") {
-              gsap.to(bgm, {
-                volume: targetVolume,
-                duration: 2,
-                ease: "power2.out"
-              });
-            } else {
-              bgm.volume = targetVolume;
+            if (reqId !== playRequestId || !desiredPlaying) {
+              bgm.pause();
+              return;
             }
+            isPlaying = true;
+            applySiteMute(false);
+            setVolumeSafe(targetVolume);
+            updateButtonState();
           };
+
           if (playPromise && typeof playPromise.then === "function") {
-            playPromise.then(onSuccess).catch(() => {
+            playPromise.then(onSuccess).catch((err) => {
+              if (reqId !== playRequestId) return;
+              if (err && err.name === "AbortError" && desiredPlaying) return;
+              desiredPlaying = false;
               isPlaying = false;
+              applySiteMute(true);
               updateButtonState();
             });
           } else {
             onSuccess();
           }
         } catch (err) {
+          if (reqId !== playRequestId) return;
+          desiredPlaying = false;
           isPlaying = false;
+          applySiteMute(true);
           updateButtonState();
         }
       };
 
       window.stopBackgroundMusic = function () {
+        playRequestId++;
+        desiredPlaying = false;
+        isPlaying = false;
+        applySiteMute(true);
         try {
-          isPlaying = false;
-          applySiteMute(true);
-          updateButtonState();
-          const finishPause = () => {
-            if (!isPlaying) {
-              bgm.pause();
-            }
-          };
-          if (typeof gsap !== "undefined") {
-            gsap.killTweensOf(bgm);
-            gsap.to(bgm, {
-              volume: 0,
-              duration: 0.35,
-              ease: "power2.out",
-              onComplete: finishPause
-            });
-          } else {
-            bgm.volume = 0;
-            finishPause();
-          }
-        } catch (err) {
-          isPlaying = false;
-          updateButtonState();
-        }
+          bgm.pause();
+        } catch (e) {}
+        updateButtonState();
       };
 
+      bgm.addEventListener("playing", () => {
+        if (!desiredPlaying) {
+          bgm.pause();
+          return;
+        }
+        isPlaying = true;
+        setVolumeSafe(targetVolume);
+        updateButtonState();
+      });
+
+      bgm.addEventListener("pause", () => {
+        isPlaying = false;
+        if (!desiredPlaying) {
+          updateButtonState();
+        }
+      });
+
       bgm.addEventListener("error", () => {
+        desiredPlaying = false;
         isPlaying = false;
         resumeAfterHidden = false;
-        if (musicBtn && musicBtn.parentNode) {
-          musicBtn.remove();
-        }
+        applySiteMute(true);
+        updateButtonState();
         console.warn("Background music failed to load:", musicSrc);
       });
 
@@ -6769,7 +7090,8 @@ As he begins this beautiful new chapter, Nanlyan is grateful to God for the jour
 
         musicBtn.addEventListener("click", () => {
           resumeAfterHidden = false;
-          if (isPlaying && !isMuted) {
+          const currentlyActive = (desiredPlaying || isPlaying) && !isMuted;
+          if (currentlyActive) {
             window.stopBackgroundMusic();
           } else {
             window.startBackgroundMusic();
@@ -6803,10 +7125,14 @@ As he begins this beautiful new chapter, Nanlyan is grateful to God for the jour
 
       document.addEventListener("visibilitychange", () => {
         if (document.hidden) {
-          if (isPlaying) {
+          if (desiredPlaying || isPlaying) {
             resumeAfterHidden = true;
-            bgm.pause();
+            playRequestId++;
+            desiredPlaying = false;
             isPlaying = false;
+            try {
+              bgm.pause();
+            } catch (e) {}
             updateButtonState();
           }
         } else if (resumeAfterHidden) {
